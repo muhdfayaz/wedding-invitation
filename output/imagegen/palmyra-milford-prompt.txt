@@ -1,0 +1,4 @@
+Tool: built-in image_gen (edit)
+Asset: public/images/reception/palmyra-milford.png
+
+Use case: precise-object-edit. Asset type: wedding invitation reception venue photograph. Input image: edit target, the low-resolution square photograph of Palmyra Milford hotel. Enhance and upscale this exact photograph into a crisp high-resolution square photo, ideally 1536x1536. Reduce pixelation, JPEG artifacts and blur; restore natural architectural edges and subtle photographic textures. Preserve the exact building identity, facade proportions, windows, yellow vertical accents, camera angle, framing, cars, street, trees, sky and original lighting/colors. Maintain a realistic photograph. Do not redesign the building, add objects, invent legible signage, change perspective, or stylize. Output only the enhanced photograph, no border or watermark.
