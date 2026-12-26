@@ -379,179 +379,8 @@
   color: var(--ivory);
 }
 
-/* ---------- Opening ---------- */
-
-/* Scroll distance that plays the film, then the distance that walks through
-   the door into the next chapter. Opening.jsx reads both. */
-:root {
-  --scrub-length: 260vh;
-  --door-length: 100vh;
-  --door: 0;
-}
-
-.opening {
-  --progress: 0;
-  position: relative;
-  height: calc(100vh + var(--scrub-length) + var(--door-length));
-  height: calc(100svh + var(--scrub-length) + var(--door-length));
-  overflow-x: clip;
-  background: var(--burgundy-deep);
-  color: var(--champagne);
-}
-
-.opening__stage {
-  position: sticky;
-  top: 0;
-  display: grid;
-  place-items: center;
-  height: 100vh;
-  height: 100svh;
-  overflow: clip;
-}
-
-.opening__backdrop {
-  position: absolute;
-  inset: -3rem;
-  width: calc(100% + 6rem);
-  height: calc(100% + 6rem);
-  max-width: none;
-  object-fit: cover;
-  filter: blur(30px) brightness(0.35);
-}
-
-/* The film fills the whole screen edge to edge, cropping what does not fit. */
-.film--hero {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  aspect-ratio: auto;
-  box-shadow: none;
-  background: transparent;
-  animation: rise 1.6s var(--ease) both;
-}
-
-.film--hero .film__video {
-  object-fit: cover;
-  object-position: center;
-  /* Walking through the door: push in towards the doorway, then fade into the light. */
-  transform-origin: 50% 50%;
-  scale: calc(1 + var(--door) * 0.9);
-  opacity: calc(1.4 - var(--door) * 1.4);
-  will-change: scale, opacity;
-}
-
-.opening__glow {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    ellipse 70% 60% at 50% 50%,
-    rgb(255 246 228 / 100%),
-    rgb(246 228 196 / 70%) 40%,
-    rgb(240 220 185 / 0%) 80%
-  );
-  opacity: calc(var(--door) * 1.8);
-  pointer-events: none;
-  will-change: opacity;
-}
-
-/* ---------- Through the door ---------- */
-
-.door-reveal {
-  position: relative;
-  z-index: 1;
-  /* Start where the door begins to open, over the pinned opening stage. */
-  margin-top: calc(-100vh - var(--door-length));
-  margin-top: calc(-100svh - var(--door-length));
-  /* Links to this chapter land once the door is fully open. */
-  scroll-margin-top: calc(var(--door-length) * -1);
-  /* Nothing here may ever widen the page: on phones that zooms everything out. */
-  overflow-x: clip;
-}
-
-.door-reveal__run {
-  height: var(--door-length);
-}
-
-/* The chapter appears through a soft-edged opening that grows from the doorway. */
-.door-reveal__view {
-  --reach: calc(var(--door) * 160vmax);
-  position: sticky;
-  top: 0;
-  -webkit-mask-image: radial-gradient(
-    ellipse var(--reach) calc(var(--reach) * 1.25) at 50% 50vh,
-    #000 35%,
-    transparent 70%
-  );
-  mask-image: radial-gradient(
-    ellipse var(--reach) calc(var(--reach) * 1.25) at 50% 50vh,
-    #000 35%,
-    transparent 70%
-  );
-}
-
-.door-reveal__view > * {
-  transform-origin: 50% 50vh;
-  scale: calc(1.06 - var(--door) * 0.06);
-  will-change: scale;
-}
-
-[data-door='closed'] .door-reveal__view {
-  visibility: hidden;
-}
-
-/* Hold the chapter's fade-ins until the door opens, so they play in view. */
-[data-door='closed'] .door-reveal .reveal {
-  opacity: 0;
-  transition: none;
-}
-
-[data-door='open'] .door-reveal__view {
-  -webkit-mask-image: none;
-  mask-image: none;
-}
-
-[data-door='open'] .door-reveal__view > * {
-  scale: none;
-  will-change: auto;
-}
-
-.opening__scroll {
-  position: absolute;
-  bottom: 1.6rem;
-  left: 50%;
-  translate: -50% 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-size: 0.75rem;
-  text-shadow: 0 1px 8px rgb(0 0 0 / 70%);
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  text-decoration: none;
-  white-space: nowrap;
-  /* Fades away once the doors begin to open. */
-  opacity: calc(1 - var(--progress) * 8);
-}
-
-.opening__scroll svg {
-  animation: nudge 2.2s ease-in-out infinite;
-}
-
 @keyframes rise {
-  from {
-    opacity: 0;
-    transform: scale(0.97);
-  }
-}
-
-@keyframes nudge {
-  50% {
-    transform: translateY(5px);
-  }
+  from { opacity: 0; transform: scale(0.97); }
 }
 
 /* ---------- Events ---------- */
@@ -869,25 +698,6 @@ body:has(.viewer[open]) {
   color: var(--champagne);
 }
 
-.music-credit {
-  margin-top: 2rem;
-  max-width: 28rem;
-  font-size: 0.75rem;
-  color: var(--gold-ink);
-}
-
-.music-credit a {
-  text-underline-offset: 0.15em;
-}
-
-.music-credit summary {
-  cursor: pointer;
-}
-
-.music-credit p {
-  margin-top: 0.5rem;
-}
-
 /* ---------- Chapter navigation ---------- */
 
 .chapters {
@@ -903,8 +713,7 @@ body:has(.viewer[open]) {
     visibility 0.4s;
 }
 
-.chapters.is-hidden,
-:root:not([data-door='open']) .chapters {
+.chapters.is-hidden {
   opacity: 0;
   visibility: hidden;
 }
@@ -970,8 +779,6 @@ body:has(.viewer[open]) {
     transition: none;
   }
 
-  .film--hero,
-  .opening__scroll svg,
   .viewer > img,
   .viewer > video {
     animation: none;

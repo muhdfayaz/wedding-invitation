@@ -43,7 +43,7 @@ export default function BackgroundMusic({ track }) {
       window.removeEventListener('pageshow', play)
       audio.pause()
     }
-  }, [track.volume])
+  }, [track.src, track.volume])
 
   function toggle() {
     const audio = audioRef.current

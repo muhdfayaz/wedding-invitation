@@ -7,25 +7,27 @@ export const invitation = {
     groom: 'Aadhil Mohammed T N',
     groomParent: 'Son of Abdul Nazar',
     groomHome: 'Aadhil Manzil, Zacharia Ward, Bazar P.O',
-    bride: 'Jemseena Muhammed Ali',
-    brideParent: 'Daughter of Muhammed Ali',
-    brideHome: 'MIG 125, Surabhi Nagar, Kakkanad, Thrikkakara',
+    bride: 'Jemseena Muhammad Ali',
+    brideParent: 'Daughter of Muhammad Ali',
+    brideHome: 'Mukalath House, Pallilamkara, Kalamassery',
     monogram: ['A', 'J'],
   },
 
   opening: {
-    video: '/videos/wedding-opening-scrub.mp4',
-    poster: '/images/opening-poster.jpg',
+    video: '/videos/aj-card-scrub.mp4',
+    poster: '/images/aj-card-closed.jpg',
+    revealedPoster: '/images/aj-card-open.jpg',
+    // Full opening duration when the guest presses Open invitation.
+    openDurationMs: 8000,
+    // Seconds in the video: reveal the typography only after the card settles.
+    textStart: 6.1,
+    textEnd: 7.3,
   },
 
-  // Set to null to remove music. Keep the credit when replacing a licensed track.
+  // Set to null to remove background music.
   music: {
-    src: '/audio/a-kind-of-hope.mp3',
-    title: 'A Kind Of Hope',
-    artist: 'Scott Buckley',
-    sourceUrl: 'https://www.scottbuckley.com.au/library/a-kind-of-hope/',
-    license: 'CC BY 4.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    src: '/Ranjha - Shershaah (Piano Cover).mp3',
+    title: 'Ranjha — Piano Cover',
     volume: 0.3,
   },
 

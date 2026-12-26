@@ -47,15 +47,6 @@ export default function Finale({ invitation }) {
           </Reveal>
         )}
       </div>
-      {invitation.music && (
-        <details className="music-credit">
-          <summary>Credits</summary>
-          <p>
-            Music: <a href={invitation.music.sourceUrl} target="_blank" rel="noreferrer">{invitation.music.title} by {invitation.music.artist}</a>
-            {' · '}<a href={invitation.music.licenseUrl} target="_blank" rel="noreferrer">{invitation.music.license}</a>
-          </p>
-        </details>
-      )}
     </footer>
   )
 }
