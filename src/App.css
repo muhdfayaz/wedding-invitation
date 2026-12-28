@@ -76,7 +76,8 @@
 
 .names {
   margin: 1.5rem 0;
-  font-family: var(--script);
+  font-family: var(--name-script);
+  font-style: normal;
   font-weight: 400;
   line-height: 1.15;
   color: var(--burgundy);
@@ -90,27 +91,7 @@
 .names__one {
   font-size: clamp(2rem, 9vw, 4rem);
   text-wrap: balance;
-}
-
-.names__parent {
-  margin-top: 0.35rem;
-  font-family: var(--serif);
-  font-size: 0.95rem;
-  font-style: italic;
-  letter-spacing: 0.08em;
-  color: var(--gold-ink);
-}
-
-.names__home {
-  max-width: 20rem;
-  margin: 0.2rem auto 0;
-  font-family: var(--serif);
-  font-size: 0.85rem;
-  letter-spacing: 0.1em;
-  line-height: 1.5;
-  text-transform: uppercase;
-  text-wrap: balance;
-  opacity: 0.8;
+  text-transform: none;
 }
 
 .names__amp {
@@ -121,6 +102,30 @@
 
 .names--small .names__one {
   font-size: clamp(1.9rem, 7.5vw, 3.2rem);
+}
+
+.arabic-blessing {
+  margin: 1.5rem 0;
+  font-family: var(--arabic);
+  font-size: 2.3rem;
+  color: var(--gold-ink);
+}
+
+.arabic-emblem {
+  width: min(100%, 27rem);
+  margin: 0 auto;
+}
+
+.arabic-emblem img {
+  width: 100%;
+  height: auto;
+}
+
+.arabic-emblem figcaption {
+  margin-top: 1rem;
+  font-family: var(--arabic);
+  font-size: 2.3rem;
+  color: var(--champagne);
 }
 
 .message {
@@ -215,135 +220,6 @@
 
 .floral__heart {
   fill: var(--champagne);
-}
-
-.arch {
-  width: min(100%, 17rem);
-  margin: 0 auto;
-  fill: none;
-  stroke: var(--gold);
-  stroke-width: 1.2;
-}
-
-.arch text {
-  fill: currentColor;
-  stroke: none;
-  font-family: var(--script);
-  font-size: 58px;
-  animation: glow 4s ease-in-out infinite;
-}
-
-.arch__line {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-}
-
-.is-shown .arch__line {
-  animation: draw 2.4s var(--ease) 0.2s forwards;
-}
-
-.is-shown .arch__line--inner {
-  animation-delay: 0.7s;
-}
-
-.arch__crescent,
-.arch__sparkle {
-  fill: var(--gold);
-  stroke: none;
-}
-
-.arch__crescent {
-  opacity: 0;
-}
-
-.is-shown .arch__crescent {
-  animation: fade-in 1.4s ease 1.8s forwards;
-}
-
-.arch__star {
-  transform-box: fill-box;
-  transform-origin: center;
-  stroke-width: 0.8;
-  opacity: 0.5;
-  animation: turn 80s linear infinite;
-}
-
-.arch__ring {
-  stroke-width: 0.8;
-  stroke-dasharray: 1 7;
-  stroke-linecap: round;
-  opacity: 0.7;
-}
-
-.arch__sparkle {
-  transform-box: fill-box;
-  transform-origin: center;
-  opacity: 0;
-  animation: twinkle 3.2s ease-in-out infinite;
-  animation-delay: calc(var(--i) * -0.9s);
-}
-
-@keyframes draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes fade-in {
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes turn {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes twinkle {
-  0%,
-  100% {
-    opacity: 0;
-    transform: scale(0.4);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes glow {
-  50% {
-    filter: drop-shadow(0 0 6px rgb(180 143 78 / 70%));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .arch__line {
-    stroke-dashoffset: 0;
-  }
-
-  .arch__crescent {
-    opacity: 1;
-  }
-
-  .arch__line,
-  .arch__crescent,
-  .arch__star,
-  .arch__sparkle,
-  .arch text {
-    animation: none !important;
-  }
-
-  .arch__sparkle {
-    opacity: 0.8;
-  }
-}
-
-.arch__amp {
-  fill: var(--gold);
-  font-size: 36px;
 }
 
 /* ---------- Video ---------- */

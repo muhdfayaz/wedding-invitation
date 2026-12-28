@@ -16,11 +16,11 @@ export default function Countdown({ target, date, time }) {
 
   return (
     <section id="countdown" className="chapter chapter--burgundy countdown" aria-labelledby="countdown-title">
-      <Reveal as="p" className="eyebrow">Until we say Qubool</Reveal>
+      <Reveal as="p" className="eyebrow">Until we celebrate together</Reveal>
       <Reveal as="h2" className="title" id="countdown-title" delay={100}>Counting the Moments</Reveal>
       <Reveal delay={180}><Divider /></Reveal>
       {left.total > 0 ? (
-        <Reveal className="countdown__grid" delay={240} role="timer" aria-label={`${left.days} days, ${left.hours} hours until the Nikah`}>
+        <Reveal className="countdown__grid" delay={240} role="timer" aria-label={`${left.days} days, ${left.hours} hours until the reception`}>
           {UNITS.map((unit) => (
             <div key={unit} className="countdown__unit" aria-hidden="true">
               <span>{String(left[unit]).padStart(2, '0')}</span>
@@ -32,7 +32,7 @@ export default function Countdown({ target, date, time }) {
         <Reveal as="p" className="message">Alhamdulillah, the blessed day has arrived.</Reveal>
       )}
       <Reveal as="p" className="countdown__note">
-        Nikah: {date.weekday}, {date.display} at {time} IST
+        Reception: {date.weekday}, {date.display}, {time} IST
       </Reveal>
     </section>
   )

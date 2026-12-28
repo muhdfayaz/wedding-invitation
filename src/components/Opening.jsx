@@ -1,187 +1,146 @@
 ﻿import { useEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { ArrowDown, Play } from 'lucide-react'
 import useReducedMotion from '../hooks/useReducedMotion'
 import './Opening.css'
 
 const clamp = (value) => Math.min(1, Math.max(0, value))
 
-export default function Opening({ couple, date, greeting, opening }) {
+export default function Opening({ couple, date, reception, blessing, opening }) {
   const sectionRef = useRef(null)
-  const stageRef = useRef(null)
   const videoRef = useRef(null)
-  const playbackRef = useRef(null)
+  const cancelNudgeRef = useRef(null)
   const reducedMotion = useReducedMotion()
-  const [opened, setOpened] = useState(false)
+  const [blocked, setBlocked] = useState(false)
+  const [finished, setFinished] = useState(false)
   const [videoFailed, setVideoFailed] = useState(false)
   const showStill = reducedMotion || videoFailed
 
   useEffect(() => {
     if (showStill) return
     const section = sectionRef.current
-    const stage = stageRef.current
     const video = videoRef.current
-    let target = 0
-    let progress = 0
+    let active = true
     let frame = 0
-    let last = 0
-    let playbackFrame = 0
+    let nudgeTimer = 0
+    let userNavigated = Boolean(window.location.hash) || window.scrollY > 40
 
-    const stopPlayback = () => {
-      cancelAnimationFrame(playbackFrame)
-      playbackFrame = 0
+    const paint = () => {
+      section.style.setProperty('--card-copy', clamp((video.currentTime - opening.textStart) / (opening.textEnd - opening.textStart)))
     }
-
-    const startPlayback = () => {
-      // Repeated clicks must not restart an opening already in progress.
-      if (playbackFrame) return
-      const start = window.scrollY
-      const top = start + section.getBoundingClientRect().top
-      const travel = section.offsetHeight - stage.offsetHeight
-      const end = top + travel
-      const remaining = clamp((end - start) / Math.max(1, travel))
-      const duration = Math.max(250, opening.openDurationMs * remaining)
-      const started = performance.now()
-
-      const advance = (now) => {
-        const elapsed = clamp((now - started) / duration)
-        // The film already eases the card's movement. Keep its playback pace even.
-        window.scrollTo({ top: start + (end - start) * elapsed, behavior: 'instant' })
-        playbackFrame = elapsed < 1 ? requestAnimationFrame(advance) : 0
-      }
-      playbackFrame = requestAnimationFrame(advance)
+    const tick = () => {
+      paint()
+      if (!video.paused && !video.ended) frame = requestAnimationFrame(tick)
     }
-
-    const onKeyDown = (event) => {
-      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ', 'Escape', 'Tab'].includes(event.key)) stopPlayback()
-    }
-    const onVisibilityChange = () => {
-      if (document.hidden) stopPlayback()
-    }
-    playbackRef.current = { start: startPlayback, stop: stopPlayback }
-
-    // Text follows the decoded frame, so slow seeks never reveal it over the envelope.
-    const paintCopy = () => {
-      const opacity = clamp((video.currentTime - opening.textStart) / (opening.textEnd - opening.textStart))
-      section.style.setProperty('--card-copy', opacity)
-    }
-
-    const tick = (now) => {
-      frame = 0
-      const step = last ? Math.min(now - last, 50) / 16.67 : 1
-      last = now
-      progress += (target - progress) * (1 - Math.pow(0.82, step))
-      if (Math.abs(target - progress) < 0.0005) progress = target
-      setOpened(progress >= 0.995)
-
-      // Only one seek at a time. The seeked event catches up to the latest target.
-      if (video.readyState >= 1 && Number.isFinite(video.duration) && !video.seeking) {
-        const end = Math.max(0, video.duration - 1 / 24)
-        const time = progress * end
-        if (Math.abs(video.currentTime - time) > 1 / 48) video.currentTime = time
-      }
-      if (progress !== target) frame = requestAnimationFrame(tick)
-      else last = 0
-    }
-
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(tick)
-    }
-    const readScroll = () => {
-      const { top, height } = section.getBoundingClientRect()
-      target = clamp(-top / Math.max(1, height - stage.offsetHeight))
-      schedule()
-    }
-    const onSeeked = () => {
-      paintCopy()
-      schedule()
-    }
-
-    video.pause()
-    video.addEventListener('loadedmetadata', readScroll)
-    video.addEventListener('loadeddata', onSeeked)
-    video.addEventListener('seeked', onSeeked)
-    window.addEventListener('scroll', readScroll, { passive: true })
-    window.addEventListener('resize', readScroll)
-    window.addEventListener('resize', stopPlayback)
-    window.addEventListener('wheel', stopPlayback, { passive: true })
-    window.addEventListener('touchmove', stopPlayback, { passive: true })
-    window.addEventListener('keydown', onKeyDown)
-    document.addEventListener('visibilitychange', onVisibilityChange)
-    readScroll()
-
-    return () => {
+    const onPlaying = () => {
+      setBlocked(false)
       cancelAnimationFrame(frame)
-      stopPlayback()
-      playbackRef.current = null
+      frame = requestAnimationFrame(tick)
+    }
+    const cancelNudge = () => {
+      userNavigated = true
+      clearTimeout(nudgeTimer)
+    }
+    cancelNudgeRef.current = cancelNudge
+    const onScroll = () => {
+      if (window.scrollY > 40) cancelNudge()
+    }
+    const onKey = (event) => {
+      if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' ', 'Tab', 'Escape'].includes(event.key)) cancelNudge()
+    }
+    const play = () => {
+      if (document.hidden || video.ended) return
+      video.muted = true
+      video.play().catch((error) => {
+        if (active && error.name !== 'AbortError') setBlocked(true)
+      })
+    }
+    const onVisibility = () => {
+      if (document.hidden) {
+        video.pause()
+        clearTimeout(nudgeTimer)
+      } else play()
+    }
+    const onEnded = () => {
+      paint()
+      setFinished(true)
+      cancelAnimationFrame(frame)
+      // Let guests read the finished card before revealing a little of the next section.
+      nudgeTimer = window.setTimeout(() => {
+        if (!userNavigated && !document.hidden && window.scrollY < 40) {
+          window.scrollBy({ top: Math.min(window.innerHeight * 0.18, 150), behavior: 'smooth' })
+        }
+      }, 2200)
+    }
+
+    video.addEventListener('playing', onPlaying)
+    video.addEventListener('timeupdate', paint)
+    video.addEventListener('ended', onEnded)
+    document.addEventListener('visibilitychange', onVisibility)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('wheel', cancelNudge, { passive: true })
+    window.addEventListener('touchmove', cancelNudge, { passive: true })
+    window.addEventListener('keydown', onKey)
+    play()
+    return () => {
+      active = false
+      cancelAnimationFrame(frame)
+      clearTimeout(nudgeTimer)
+      cancelNudgeRef.current = null
       video.pause()
-      video.removeEventListener('loadedmetadata', readScroll)
-      video.removeEventListener('loadeddata', onSeeked)
-      video.removeEventListener('seeked', onSeeked)
-      window.removeEventListener('scroll', readScroll)
-      window.removeEventListener('resize', readScroll)
-      window.removeEventListener('resize', stopPlayback)
-      window.removeEventListener('wheel', stopPlayback)
-      window.removeEventListener('touchmove', stopPlayback)
-      window.removeEventListener('keydown', onKeyDown)
-      document.removeEventListener('visibilitychange', onVisibilityChange)
+      video.removeEventListener('playing', onPlaying)
+      video.removeEventListener('timeupdate', paint)
+      video.removeEventListener('ended', onEnded)
+      document.removeEventListener('visibilitychange', onVisibility)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('wheel', cancelNudge)
+      window.removeEventListener('touchmove', cancelNudge)
+      window.removeEventListener('keydown', onKey)
     }
   }, [opening, showStill])
 
-  const openInvitation = (event) => {
-    if (opened || showStill) return
-    event.preventDefault()
-    playbackRef.current?.start()
+  const resume = () => {
+    videoRef.current?.play().then(() => setBlocked(false)).catch(() => {})
   }
 
   return (
     <header id="opening" className={`opening${showStill ? ' opening--still' : ''}`} ref={sectionRef}>
-      <div className="opening__stage" ref={stageRef}>
+      <div className="opening__stage">
         <img className="opening__backdrop" src={opening.poster} alt="" aria-hidden="true" />
         <div className="opening__cinema">
           {showStill ? (
-            <img className="opening__film" src={opening.revealedPoster} alt="An ivory wedding card with gold arch details, surrounded by burgundy silk and glowing lanterns" />
+            <img className="opening__film" src={opening.revealedPoster} alt="An ivory reception invitation with gold arch details, burgundy silk and glowing lanterns" />
           ) : (
-            <video
-              ref={videoRef}
-              className="opening__film"
-              src={opening.video}
-              poster={opening.poster}
-              preload="auto"
-              muted
-              playsInline
-              disablePictureInPicture
-              aria-label="A gold-sealed burgundy envelope opens to reveal our wedding invitation. Scroll down to open, or scroll up to close."
-              onError={() => setVideoFailed(true)}
-            />
+            <video ref={videoRef} className="opening__film" src={opening.video} poster={opening.poster}
+              preload="auto" autoPlay muted playsInline disablePictureInPicture
+              aria-label="An envelope opens to reveal our wedding reception invitation"
+              onError={() => setVideoFailed(true)} />
           )}
           <div className="opening__heading">
-            <span>A celebration of love & faith</span>
-            <p>A beautiful beginning</p>
+            <span>You are warmly invited</span>
+            <p>Our wedding reception</p>
           </div>
           <div className="opening__card-copy">
-            <p className="opening__greeting">{greeting}</p>
-            <p className="opening__blessing">With the blessings of Allah</p>
+            <p className="opening__blessing">{blessing}</p>
             <h1 className="opening__names">
-              <span>{couple.groom}</span>
-              <em>&</em>
-              <span>{couple.bride}</span>
+              <span>{couple.groom}</span><em>&</em><span>{couple.bride}</span>
             </h1>
             <div className="opening__divider" aria-hidden="true">✧</div>
-            <p className="opening__occasion">Joyfully invite you to their Nikah</p>
+            <p className="opening__occasion">Wedding Reception</p>
             <p className="opening__date">{date.display}</p>
-            <p className="opening__weekday">{date.weekday}</p>
+            <p className="opening__weekday">{date.weekday} · {reception.time}</p>
+            <p className="opening__venue">{reception.venue.name}</p>
           </div>
           <div className="opening__footer">
-            <a className="opening__action" href="#couple" onClick={openInvitation}>
-              <span>{opened || showStill ? 'Explore invitation' : 'Open invitation'}</span>
-              {opened || showStill ? <ArrowDown size={15} aria-hidden="true" /> : <ArrowUpRight size={15} aria-hidden="true" />}
-            </a>
-            <p>{opened || showStill ? 'Together with our families, we welcome you' : 'Scroll to unfold our story'}</p>
+            {blocked && !showStill ? (
+              <button type="button" className="opening__action" onClick={resume}><Play size={15} aria-hidden="true" /> Play invitation</button>
+            ) : (
+              <a className="opening__action" href="#reception" onClick={() => cancelNudgeRef.current?.()}>
+                <span>Reception details</span><ArrowDown size={15} aria-hidden="true" />
+              </a>
+            )}
+            <p>{finished || showStill ? 'Scroll down for the venue and directions' : 'A beautiful evening awaits'}</p>
           </div>
         </div>
-        {!showStill && (
-          <a className="opening__skip" href="#couple" onClick={() => playbackRef.current?.stop()}>Skip intro <ArrowDown size={12} aria-hidden="true" /></a>
-        )}
       </div>
     </header>
   )

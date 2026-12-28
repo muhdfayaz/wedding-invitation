@@ -11,7 +11,7 @@ export default function CalendarButton({ invitation }) {
     const url = URL.createObjectURL(new Blob([buildIcs(events)], { type: 'text/calendar;charset=utf-8' }))
     const link = document.createElement('a')
     link.href = url
-    link.download = 'wedding.ics'
+    link.download = 'reception.ics'
     link.click()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
@@ -26,13 +26,13 @@ export default function CalendarButton({ invitation }) {
           {events.map((event) => (
             <li key={event.id}>
               <a href={googleCalendarUrl(event)} target="_blank" rel="noreferrer">
-                <ExternalLink size={14} aria-hidden="true" /> Google Calendar: {event.id === 'nikah' ? 'Nikah' : 'Reception'}
+                <ExternalLink size={14} aria-hidden="true" /> Google Calendar: Reception
               </a>
             </li>
           ))}
           <li>
             <button type="button" onClick={download}>
-              <Download size={14} aria-hidden="true" /> Apple / Outlook (both events)
+              <Download size={14} aria-hidden="true" /> Apple / Outlook: Reception
             </button>
           </li>
         </ul>

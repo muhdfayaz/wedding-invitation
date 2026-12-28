@@ -2,10 +2,10 @@ import { Clock } from 'lucide-react'
 import Location from './Location'
 import Reveal from './Reveal'
 import VideoScene from './VideoScene'
-import { Arch, Divider } from './Ornaments'
+import { Divider } from './Ornaments'
+import ArabicEmblem from './ArabicEmblem'
 
-// One ceremony, one chapter. Nikah and reception each pass in their own data.
-export default function EventChapter({ id, eyebrow, title, tone, event, date, monogram }) {
+export default function EventChapter({ id, eyebrow, title, tone, event, date }) {
   const { venue, video, photo } = event
   return (
     <section id={id} className={`chapter chapter--${tone} event`} aria-labelledby={`${id}-title`}>
@@ -16,7 +16,7 @@ export default function EventChapter({ id, eyebrow, title, tone, event, date, mo
           ) : photo ? (
             <img className="event__photo" src={photo} alt={venue ? venue.name : title} loading="lazy" />
           ) : (
-            <Arch monogram={monogram} />
+            <ArabicEmblem />
           )}
         </Reveal>
 

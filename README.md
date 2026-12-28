@@ -1,62 +1,58 @@
-# Aadhil Mohammed T N & Jemseena Muhammad Ali: wedding invitation
+﻿# Aadhil Muhammed & Jemseena: reception invitation
 
 ```bash
 npm install
-npm run dev       # local preview
-npm run build     # production site in dist/
+npm run dev
+npm run build
 ```
 
-## Editing details
+All names, reception details, map links and RSVP fields live in
+`src/data/invitation.js`. This invitation contains one event: the reception on
+14 January 2027, from 6:00 PM, at Palmyra Grand Suite, Opposite TD School, Alappuzha.
+The countdown, Google Calendar link and downloadable calendar use that event.
 
-All names, dates, times, venue, links and contacts are in `src/data/invitation.js`.
+## Opening film
 
-Three things are written separately and need the same edit if names or the date change:
+The opening plays automatically once on page load, without scroll scrubbing or
+an extra-long pinned section. The supplied film is silent; background music is
+handled separately. Live typography appears only after the card has settled.
+The displayed copy, `public/videos/reception-opening.mp4`, starts after the
+Latin-letter seal has dropped and plays more slowly than the original upload.
+After a short reading pause, the page moves down slightly to introduce the next
+section. A guest who has already scrolled or followed a chapter link is never
+pulled back. Reduced-motion settings and media errors show the finished card.
+If a browser blocks video autoplay, a Play invitation control is available.
 
-- `index.html` (page title and link-preview text)
-- `public/og-image.jpg` (the link-preview picture)
-- `public/favicon.svg` (initials)
+Media paths and text-reveal times live under `opening` in the invitation data.
+The video and its typography share the same portrait coordinate system. Tall
+phones fill the opening screen with centered side cropping; desktop preserves
+the portrait composition against a blurred backdrop.
 
-## Adding media
+## Lettering and emblem
 
-The opening uses the supplied `public/AJ-card.mp4` film. The site loads an
-8-second, silent H.264 copy at `public/videos/aj-card-scrub.mp4`, encoded with a
-keyframe every four frames for responsive forward and reverse scrolling.
-The original upload remains unchanged. The two `public/images/aj-card-*.jpg`
-posters are extracted from its closed and revealed states.
+English names use locally hosted Allura in title case for flowing cursive curves
+with restrained flourishes. Decorative headings retain
+Pinyon Script. Arabic text uses the
+locally hosted Amiri font. Both fonts retain their packaged open-font licenses.
 
-Scroll or press **Open invitation** to unfold the card, then **Explore invitation**
-to continue. The button plays the full opening over eight seconds, configured by
-`opening.openDurationMs`. From a partially opened card, it plays only the remaining
-portion. Manual scrolling interrupts this playback immediately; **Skip intro**
-also stops it and goes directly to the couple section. Reduced-motion
-preferences and video errors show the revealed poster instead. On tall phones,
-the film fills the opening from top to bottom, with centered side cropping and
-the skip link over the scene. Wider displays preserve the full portrait film with
-a blurred backdrop. Names, greeting and date are live HTML aligned to the final card; their
-fade follows the decoded video time. Media paths and text timing are configured
-under `opening` in `src/data/invitation.js`. If replacing the film, regenerate the
-posters and encoded copy, and recalibrate the overlay in `Opening.css`.
+`public/arabic-emblem.svg` is a custom vector recreation of the supplied
+interwoven Arabic emblem, with champagne and antique-gold gradients. It is not
+the uploaded image, nor a claim that the custom lettering comes from a font.
+The same vector is used for the favicon. The reception chapter renders it through
+`src/components/ArabicEmblem.jsx`.
 
-| Content | Put the file in | Then set in `invitation.js` |
-| --- | --- | --- |
-| Nikah or reception photo | `public/images/nikah/`, `public/images/reception/` | `nikah.photo`, `reception.photo` |
-| Nikah or reception video | `public/videos/` | `nikah.video`, `reception.video` |
-| Gallery photos and videos | `public/images/gallery/`, `public/videos/` | `gallery` |
-| Background music | `public/` or `public/audio/` | `music` (source, title and volume) |
+## Media and music
 
-The gallery chapter stays hidden while `gallery` is empty. Compress photos to about
-1600 px wide before adding them.
+Reception photo/video fields and `gallery` are optional. Empty gallery data hides
+the gallery chapter. The invitation plays the supplied
+`public/Ranjha - Shershaah (Piano Cover).mp3`, looping at 30% volume.
+Music attempts to start on load; browsers that block audible autoplay require a
+first tap, click or keypress. The speaker button mutes or unmutes it. Playback
+pauses while the page is hidden. Set `music` to `null` to remove it.
 
-The invitation plays the supplied `public/Ranjha - Shershaah (Piano Cover).mp3`.
-Music attempts to start on page load and loops at 30% volume. If the browser
-blocks audible autoplay, the first tap, click or keypress starts it. The small
-speaker icon mutes/unmutes from any section. Playback pauses while the page is
-hidden and resumes on return unless muted. Mobile devices may use system volume.
-Set `music` to `null` to remove the player, or update its source to change the track.
+## Sharing and publishing
 
-## Publishing
-
-1. Put the final web address in `.env` as `VITE_SITE_URL` (no trailing slash), so the
-   WhatsApp link preview can find its picture.
-2. Run `npm run build`.
-3. Upload the `dist/` folder to any static host (Netlify, Vercel, your own server).
+Keep `index.html` and `public/og-reception.png` in sync when changing the names,
+date or venue. The old invitation artwork is not used in sharing previews.
+Set the final address in `.env` as `VITE_SITE_URL`, run `npm run build`, and upload
+`dist/` to your static host.

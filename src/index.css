@@ -11,6 +11,8 @@
 
   --serif: 'Cormorant Garamond', 'Cormorant', Georgia, serif;
   --script: 'Pinyon Script', 'Cormorant Garamond', cursive;
+  --name-script: 'Allura', 'Cormorant Garamond', cursive;
+  --arabic: 'Amiri', 'Traditional Arabic', serif;
   --ease: cubic-bezier(0.19, 0.72, 0.22, 1);
 
   color-scheme: light;

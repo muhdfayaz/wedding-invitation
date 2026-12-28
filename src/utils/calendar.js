@@ -2,10 +2,9 @@ const stamp = (date) => date.toISOString().replace(/[-:]|\.\d{3}/g, '')
 
 const escapeText = (value) => value.replace(/[\\;,]/g, '\\$&').replace(/\n/g, '\\n')
 
-export function calendarEvents({ couple, nikah, reception }) {
+export function calendarEvents({ couple, reception }) {
   const names = `${couple.groom} & ${couple.bride}`
   return [
-    ['nikah', `Nikah of ${names}`, nikah],
     ['reception', `Wedding Reception of ${names}`, reception],
   ].map(([id, title, event]) => {
     const start = new Date(event.start)

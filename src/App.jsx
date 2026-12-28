@@ -13,7 +13,6 @@ import './App.css'
 const chapters = [
   { id: 'opening', label: 'Opening' },
   { id: 'couple', label: 'The Couple' },
-  { id: 'nikah', label: 'Nikah' },
   { id: 'reception', label: 'Reception' },
   ...(invitation.gallery.length ? [{ id: 'gallery', label: 'Gallery' }] : []),
   { id: 'countdown', label: 'Countdown' },
@@ -21,7 +20,7 @@ const chapters = [
 ]
 
 export default function App() {
-  const { couple, date, nikah, reception } = invitation
+  const { couple, date, reception } = invitation
 
   useEffect(() => {
     // Initial chapter links arrive before React mounts their target elements.
@@ -38,15 +37,14 @@ export default function App() {
     <>
       {invitation.music && <BackgroundMusic track={invitation.music} />}
       <ChapterNav chapters={chapters} />
-      <Opening couple={couple} date={date} greeting={invitation.greeting} opening={invitation.opening} />
+      <Opening couple={couple} date={date} reception={reception} blessing={invitation.blessing} opening={invitation.opening} />
       <main>
         <div id="couple">
           <Couple {...invitation} />
         </div>
-        <EventChapter id="nikah" eyebrow="The sacred union" title="Nikah Ceremony" tone="blush" event={nikah} date={date} monogram={couple.monogram} />
-        <EventChapter id="reception" eyebrow="An evening of celebration" title="Wedding Reception" tone="burgundy" event={reception} date={date} monogram={couple.monogram} />
+        <EventChapter id="reception" eyebrow="An evening of celebration" title="Wedding Reception" tone="burgundy" event={reception} date={date} />
         <Gallery items={invitation.gallery} />
-        <Countdown target={nikah.start} date={date} time={nikah.time} />
+        <Countdown target={reception.start} date={date} time={reception.time} />
       </main>
       <Finale invitation={invitation} />
     </>

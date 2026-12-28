@@ -17,12 +17,8 @@ export default function Finale({ invitation }) {
         </Reveal>
         <Reveal as="h2" className="names names--small" delay={200}>
           <span className="names__one">{couple.groom}</span>
-          <span className="names__parent">{couple.groomParent}</span>
-          <span className="names__home">{couple.groomHome}</span>
           <span className="names__amp">&amp;</span>
           <span className="names__one">{couple.bride}</span>
-          <span className="names__parent">{couple.brideParent}</span>
-          <span className="names__home">{couple.brideHome}</span>
         </Reveal>
         <Reveal delay={300}><Divider /></Reveal>
         <Reveal as="p" className="dateline" delay={360}>

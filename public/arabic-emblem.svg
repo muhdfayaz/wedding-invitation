@@ -1,0 +1,33 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" fill="none">
+  <defs>
+    <linearGradient id="gold" x1="170" y1="95" x2="1040" y2="1150" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#79591f"/><stop offset=".18" stop-color="#f9e8ba"/><stop offset=".33" stop-color="#bd954f"/><stop offset=".48" stop-color="#fff1cb"/><stop offset=".64" stop-color="#b48f4e"/><stop offset=".82" stop-color="#e2c992"/><stop offset="1" stop-color="#79591f"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="627" y1="20" x2="627" y2="1210" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f7e7ba"/><stop offset=".5" stop-color="#9c773c"/><stop offset="1" stop-color="#e2c992"/>
+    </linearGradient>
+    <filter id="depth" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#2b0712" flood-opacity=".25"/>
+    </filter>
+  </defs>
+  <g filter="url(#depth)">
+    <circle cx="627" cy="610" r="581" stroke="#8b662f" stroke-width="27"/>
+    <circle cx="627" cy="610" r="581" stroke="url(#gold)" stroke-width="22"/>
+    <circle cx="627" cy="610" r="569" stroke="url(#edge)" stroke-width="2"/>
+    <circle cx="627" cy="610" r="593" stroke="#eed9a6" stroke-width="2"/>
+    <g fill="url(#gold)" stroke="#977039" stroke-width="3" stroke-linejoin="round">
+      <!-- Custom outlines recreate the interwoven Arabic calligraphy, not a raster tracing. -->
+      <path d="M653 87C714 127 733 183 705 237C679 286 613 307 554 344C496 380 453 420 448 459C441 511 506 500 553 474C601 448 647 416 688 392C653 450 612 496 555 522C514 541 472 544 456 580C425 548 401 518 414 477C427 434 452 410 493 380C549 337 617 306 653 267C699 215 699 156 653 87Z"/>
+      <path d="M1009 492C960 527 895 540 819 529C722 514 648 505 582 527C515 550 482 596 491 660C493 675 499 688 505 699C495 637 542 603 596 586C655 567 713 573 775 580C700 609 638 641 590 683C518 745 491 828 490 915C489 990 521 1058 586 1091C663 1128 780 1111 846 1054C777 1087 684 1087 620 1050C558 1014 540 945 553 871C566 792 608 720 669 666C720 620 777 597 842 581C923 581 980 558 1009 492Z"/>
+      <path d="M349 493C285 556 259 625 273 708C288 797 367 860 465 895C569 933 688 947 798 925C885 908 950 852 976 745C936 811 885 851 816 866C711 890 585 883 480 855C398 833 349 797 332 742C313 683 334 624 367 579C389 549 407 531 422 518C390 528 367 540 345 557C339 532 342 513 349 493Z"/>
+      <path d="M776 687L840 747L777 809L715 747Z"/>
+    </g>
+    <g fill="none" stroke="#fff0c5" stroke-width="4" stroke-linecap="round" opacity=".6">
+      <path d="M661 111C711 173 700 220 661 259C623 299 554 330 501 373"/>
+      <path d="M512 613C556 542 662 527 817 546C883 554 944 548 986 526"/>
+      <path d="M290 682C294 791 403 856 539 889C702 929 870 913 939 823"/>
+      <path d="M543 982C577 1090 719 1118 812 1073"/>
+      <path d="M733 746L776 705L819 746"/>
+    </g>
+  </g>
+</svg>
