@@ -69,6 +69,9 @@ export default function BackgroundMusic({ track }) {
         preload="auto"
         autoPlay
         loop
+        onLoadedMetadata={(event) => {
+          event.currentTarget.currentTime = track.startTime ?? 0
+        }}
         onPlaying={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onError={() => setPlaying(false)}

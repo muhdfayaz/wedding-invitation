@@ -18,8 +18,9 @@ export const invitation = {
 
   // Set to null to remove background music.
   music: {
-    src: '/Ranjha - Shershaah (Piano Cover).mp3',
-    title: 'Ranjha — Piano Cover',
+    src: '/audio/audio.mp3',
+    title: 'Wedding music',
+    startTime: 47,
     volume: 0.3,
   },
 
